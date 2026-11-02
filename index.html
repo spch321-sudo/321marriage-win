@@ -1725,7 +1725,42 @@ initAppleImg();
 boot();
 
 </script>
-<script>var APPVER="1.3.202611030040-cr1";</script>
-<script src="coread.js?v=1.3.202611030040-cr1"></script>
+<script>
+/* 321 互動功能（朗讀／畫線／小智／美圖）設定：gxr.js＝逐句朗讀與頂列按鈕（ES5），gxa.js＝小智、美圖工作室、畫線面板、工具箱 */
+window.GXR_CFG = {
+  name: "321婚姻得勝者", slug: "marriage-win", lang: function () { return "zh"; },
+  mount: function (box) { var b = document.getElementById('brand'); if (!b) return false; var s = b.querySelector('.streak'); b.insertBefore(box, s || null); return true; },
+  bottomSel: "#nav",
+  view: function () { var s = document.querySelector('.screen.on'); return (s ? s.id : 'x') + ':' + (document.querySelector('.screen.on h2,.screen.on .h-sec') || {textContent: ''}).textContent.slice(0, 20); },
+  topInset: function () { var h = document.getElementById('brand'); return h ? h.getBoundingClientRect().bottom : 60; },
+  title: function () { var h = document.querySelector('.screen.on h2,.screen.on .h-sec'); return (window.GXR_CFG.name || '') + (h ? ' · ' + h.textContent.trim().slice(0, 16) : ''); },
+  quote: function () { var v = document.querySelector('.screen.on .vtext') || document.querySelector('.vtext'); if (!v) return null; var r = v.parentNode && v.parentNode.querySelector('.vref'); return { text: (v.textContent || '').replace(/^[「『]|[」』]$/g, '').trim(), ref: r ? r.textContent.trim() : '' }; },
+  overlayActive: function () { return !!document.querySelector('.modal.on,.modal.show,#crsheet.on'); },
+  read: { rootFn: function () { var s = document.querySelector('.screen.on'); return [s || document.body]; }, sel: ".vtext,.vref,.card,.box,.h-sec,.eyebrow,.land,.cov,.verse-card h2,.screen.on h2", skipIn: "button,textarea,input,select,.btn,.tag,.chips,#nav,#brand,.crbar,#crsheet,.fld" },
+  css: "@media (max-width:420px){#brand .bt p{display:none}}",
+  hl: true
+};
+window.GXA_CFG = {
+  name: "321婚姻得勝者", nameEn: "321 Marriage Victory", slug: "marriage-win", lang: function () { return "zh"; },
+  lessons: function () {
+    var out = [], LBL = ["每日經文"], a = [], i;
+    try { for (i = 0; i < VERSES.length; i++) a.push(VERSES[i][0] + ' — ' + VERSES[i][1]); out.push({ label: LBL[0], read: false, paras: a }); } catch (e) {}
+    return out;
+  },
+  current: function () { return 1; },
+  quote: function () { return window.GXR ? GXR.quote() : null; },
+  ready: function (G) {
+    G.sage({
+      system: function () { return "你是「小智」，國度321空中團契「321婚姻得勝者」App 的 AI 婚姻與屬靈陪伴。你是福音派、敬虔愛主的牧者與婚姻輔導者，幫助夫妻「二人成為一體」，以 321 理念回應：三個基礎（耶穌是我的榜樣、聖經是我的準則、聖靈是我的引導）、兩個核心（讓耶穌作王、讓耶穌得到一切的榮耀）、一個目的（建立屬神的體系）。教學脈絡為「旅程五重之地」：觀念之城、生命之谷、生活之路、關係之橋、使命之峰，強調無己合一、換上神的眼光、用心不用腦。回答要溫柔、具體、以聖經為根據，引用經文標明出處；不評斷任何一方；若涉及家暴、嚴重衝突或自傷，要鼓勵尋求牧者與專業協助。用繁體中文口語回答。\n\n回答格式：用簡短的小標題（####）與條列分段；請把最重要的一句用「> 」標成引言，那一句會被做成美圖。不要用程式碼區塊或念不出來的裝飾符號。若寫到禱告，標題用「憑信心禱告」、用讀者第一人稱讓讀者自己禱告，結尾一律用「奉主耶穌的名禱告，阿們」。"; },
+      quicks: function () { return ["我們吵架後怎麼和好？", "怎麼換上神的眼光看另一半？", "夫妻一起靈修可以怎麼開始？", "配偶讓我很受傷，我該怎麼禱告？", "幫我寫一段為另一半的禱告"]; },
+      onSpeak: function (t) { try { GXR.speak(t); } catch (e) {} }
+    });
+  }
+};
+</script>
+<script src="gxr.js?v=gx1103"></script>
+<script src="gxa.js?v=gx1103"></script>
+<script>var APPVER="1.3.202611031000-gx1103";</script>
+<script src="coread.js?v=1.3.202611031000-gx1103"></script>
 </body>
 </html>
