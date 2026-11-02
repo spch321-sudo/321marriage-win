@@ -1,6 +1,6 @@
 /* 321 婚姻得勝者 Service Worker */
-var CACHE = "cw321-v32";
-var ASSETS = ["./","./index.html","./manifest.webmanifest","./icon-192-v3.png","./icon-512-v3.png","./icon-512-maskable-v3.png","./icon-180-v3.png","./favicon-32-v3.png"];
+var CACHE = "cw321-v33";
+var ASSETS = ["./","./index.html","./manifest.webmanifest","./icon-192-v3.png","./icon-512-v3.png","./icon-512-maskable-v3.png","./icon-180-v3.png","./favicon-32-v3.png","./coread.js","./peerjs.min.js"];
 self.addEventListener("install", function(e){ self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){ return c.addAll(ASSETS); })); });
 self.addEventListener("activate", function(e){

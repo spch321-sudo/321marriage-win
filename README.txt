@@ -5,7 +5,7 @@
 【本資料夾檔案】
   index.html                （App 本體，單一檔案，已內嵌所有程式）
   manifest.webmanifest      （PWA 設定：名稱、圖示、顏色）
-  sw.js                     （Service Worker：離線快取，版本 v15）
+  sw.js                     （Service Worker：離線快取，版本 v33（cw321-v33））
   icon-512-v3.png              （App 圖示 512）
   icon-192-v3.png             （App 圖示 192，也是品牌列小圖）
   icon-180-v3.png             （iOS 主畫面圖示 apple-touch-icon）
