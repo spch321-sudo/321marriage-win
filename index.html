@@ -1320,6 +1320,8 @@ function renderUs(){
     '<button class="chip'+(fsv=="m"?" on":"")+'" onclick="setFont(\'m\')">中</button>'+
     '<button class="chip'+(fsv=="l"?" on":"")+'" onclick="setFont(\'l\')">大</button>'+
     '</div><p class="small muted" style="margin-top:8px">選「大」讓長輩看得更清楚；設定會自動記住。</p></div>';
+  /* 小智設定（XZ2）：回答對象／讀者資料／回答長度 */
+  try{ if(window.XZ2) html+='<div class="h-sec">小智設定</div><div class="card">'+XZ2.settingsHtml()+'</div>'; }catch(e){}
   /* 版本與更新 */
   html+='<div class="h-sec">版本與更新</div><div class="card"><p class="small muted" style="margin:0 0 10px">321 婚姻得勝者 v'+esc(APPVER)+'<br>有新版時，在你不忙的時候會自動更新。</p><div class="chips"><button class="chip" onclick="AUPD.check(true)">檢查更新</button><button class="chip" onclick="AUPD.force()">強制更新</button></div></div>';
   /* 美圖底圖 */
@@ -1760,8 +1762,9 @@ window.GXA_CFG = {
 };
 </script>
 <script src="gxr.js?v=gx1103"></script>
-<script src="gxa.js?v=gx1103"></script>
-<script>var APPVER="1.3.202611031000-gx1103-au1103";</script>
+<script src="xz2.js?v=xz1103"></script>
+<script src="gxa.js?v=gx1103-xz1103"></script>
+<script>var APPVER="1.3.202611031000-gx1103-au1103-xz1103";</script>
 <script id="aupd">/* ---------- 自動更新 AUPD（ES5，321 系 App 共用）----------
    偵測：載入後、回到前景、每 30 分鐘、恢復連線，讀 version.json（不吃快取）並呼叫 reg.update()。
    套用：偵測到新版，空閒時自動換新（先要求瀏覽器重抓主要檔案 → 通知新 SW 接手 → 重整），不必按。
@@ -1944,6 +1947,6 @@ var AUPD = (function () {
 })();
 AUPD.init();
 </script>
-<script src="coread.js?v=1.3.202611031000-gx1103-au1103"></script>
+<script src="coread.js?v=1.3.202611031000-gx1103-au1103-xz1103"></script>
 </body>
 </html>
