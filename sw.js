@@ -5,7 +5,7 @@
      clients.claim 後通知所有頁面（頁面自己判斷空閒才重整）
    ‧ fetch：HTML／JS／JSON／CSS 網路優先（no-cache），離線才用快取；圖片等快取優先；影音與 Range 請求不攔截 */
 var PFX = 'cw321-';
-var VER = '1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221g';
+var VER = '1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221h';
 var V = PFX + VER;
 var SHELL = ["./", "./index.html", "./bgm321.js", "./manifest.webmanifest", "./icon-192-v3.png", "./icon-512-v3.png", "./icon-512-maskable-v3.png", "./icon-180-v3.png", "./favicon-32-v3.png", "./gxr.js?v=gx1103", "./xz2.js?v=xz1103", "./gxa.js?v=gx1103-xz1103", "./xzm.js", "./coread.js", "./peerjs.min.js"];
 self.addEventListener('install', function (e) {
