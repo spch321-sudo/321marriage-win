@@ -1530,7 +1530,7 @@ function openImg(url,file){ _shareFile=file; $("imImg").src=url; var dl=$("imDl"
   if(file && tryCanShare(file)) h+='<button class="btn gold block" style="margin-bottom:8px" onclick="shareImgFile()">系統分享圖片…</button>';
   if(canRecord()) h+='<button class="btn royal block" style="margin-bottom:8px" onclick="recordVideo()">錄成語音影片 \uD83C\uDFA5</button>';
   $("imShare").innerHTML=h; $("imgmodal").className="modal on"; }
-function shareImgFile(){ if(_shareFile && navigator.share){ navigator.share({ files:[_shareFile], title:"321 婚姻得勝者", text:"321 婚姻得勝者" })["catch"](function(){}); } }
+function shareImgFile(){ if(_shareFile && navigator.share){ navigator.share({ files:[_shareFile] })["catch"](function(){}); } }
 function closeImg(){ $("imgmodal").className="modal"; }
 
 /* ---------- 美圖海報 ---------- */
@@ -1721,7 +1721,7 @@ function openVid(blob,mime){ var url=URL.createObjectURL(blob), ext=(mime.indexO
   $("vidVideo").src=url; var dl=$("vidDl"); dl.href=url; dl.setAttribute("download",name);
   $("vidShare").innerHTML=(_vidFile && tryCanShare(_vidFile)) ? '<button class="btn gold block" style="margin-bottom:8px" onclick="shareVidFile()">系統分享影片…</button>' : '';
   $("vidmodal").className="modal on"; }
-function shareVidFile(){ if(_vidFile && navigator.share){ navigator.share({ files:[_vidFile], title:"321 婚姻得勝者", text:"321 婚姻得勝者" })["catch"](function(){}); } }
+function shareVidFile(){ if(_vidFile && navigator.share){ navigator.share({ files:[_vidFile] })["catch"](function(){}); } }
 function closeVid(){ var v=$("vidVideo"); try{ v.pause(); }catch(e){} $("vidmodal").className="modal"; }
 
 /* ---------- 啟動 ---------- */
@@ -1768,7 +1768,7 @@ window.GXA_CFG = {
 <script src="gxa.js?v=gx1103-xz1103-rf1105-st1205"></script>
 <script src="xzm.js?v=xzm1103"></script>
 <script>try{XZM.install(XZM.preset.gx());}catch(e){}</script>
-<script>var APPVER="1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224";</script>
+<script>var APPVER="1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224-sh1226";</script>
 <script id="aupd">/* ---------- 自動更新 AUPD（ES5，321 系 App 共用）----------
    偵測：載入後、回到前景、每 30 分鐘、恢復連線，讀 version.json（不吃快取）並呼叫 reg.update()。
    套用：偵測到新版，空閒時自動換新（先要求瀏覽器重抓主要檔案 → 通知新 SW 接手 → 重整），不必按。
@@ -1951,7 +1951,7 @@ var AUPD = (function () {
 })();
 AUPD.init();
 </script>
-<script src="coread.js?v=1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224"></script>
+<script src="coread.js?v=1.3.202611031000-gx1103-au1103-xz1103-xzm1103-rf1105-nv1109-st1205-pn1220-gn1220bc-bg1221h-sp1222-pn1222-xc1224-sh1226"></script>
 <script src="bgm321.js?v=bg1221h"></script>
 </body>
 </html>
